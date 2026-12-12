@@ -38,3 +38,10 @@ Thumbs.db
 # Data files
 data/raw/
 data/processed/
+
+# Python environment and temporary files
+venv/
+.env
+__pycache__/
+.ipynb_checkpoints/
+
