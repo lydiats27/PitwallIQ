@@ -49,11 +49,23 @@ def build_context(question, finder, results, retriever, k=5):
                + [f"season:{y}" for y in plan["years"]])
         docs = [d for d in (retriever.get(i) for i in ids) if d]
         seen = {d["id"] for d in docs}
-        for hit in retriever.search(question, k=k):
-            if hit["id"] not in seen and len(docs) < k:
-                docs.append(hit)
-                seen.add(hit["id"])
+
+        has_entities = bool(plan["drivers"] or plan["constructors"])
+        year_strs = [str(y) for y in plan["years"]]
+
+        for hit in retriever.search(question, k=15):
+            if len(docs) >= k:
+                break
+            if hit["id"] in seen:
+                continue
+            if year_strs and not any(y in hit["text"] for y in year_strs):
+                continue  # a year was asked for, so skip documents from other years
+            if has_entities and not year_strs:
+                continue  # entity documents already answer this, so don't pad
+            docs.append(hit)
+            seen.add(hit["id"])
+
         facts += [d["text"] for d in docs]
         sources += [d["id"] for d in docs]
-
+    
     return {"intent": intent, "plan": plan, "facts": facts, "sources": sources}
