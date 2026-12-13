@@ -25,6 +25,7 @@ class Retriever:
 
     def __init__(self, k1=1.5, b=0.75):
         self.docs = json.loads((STORE / "documents.json").read_text(encoding="utf-8"))
+        self.by_id = {d["id"]: d for d in self.docs}
         self.k1, self.b = k1, b
 
         self.doc_tokens = [tokenize(d["text"]) for d in self.docs]
@@ -51,3 +52,6 @@ class Retriever:
         hits = [{**self.docs[i], "score": round(s, 3)} for i, s in ranked
                 if doc_type is None or self.docs[i]["type"] == doc_type]
         return hits[:k]
+
+    def get(self, doc_id):
+        return self.by_id.get(doc_id)
