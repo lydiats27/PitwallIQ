@@ -31,11 +31,19 @@ def constructor_profile(results, name):
     c = results[results["constructor_name"].str.lower() == name.lower()]
     if c.empty:
         return None
+
+    # Shared drives (mostly 1950s): two driver rows for one car with the same
+    # finishing position. Keep one row per car per race for win/podium counts.
+    cars = (
+        c.dropna(subset=["position"])
+        .drop_duplicates(subset=["raceId", "constructorId", "position"])
+    )
+
     return {
         "constructor": c["constructor_name"].iloc[0],
         "races_entered": int(c["raceId"].nunique()),
-        "wins": int(c["is_win"].sum()),
-        "podiums": int(c["is_podium"].sum()),  # counts each car's podium finish
+        "wins": int((cars["position"] == 1).sum()),
+        "podiums": int((cars["position"] <= 3).sum()),
         "points": float(c["points"].sum()),
         "first_season": int(c["year"].min()),
         "last_season": int(c["year"].max()),
