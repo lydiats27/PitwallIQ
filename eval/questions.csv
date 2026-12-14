@@ -1,0 +1,31 @@
+id,category,question,expected,must_refuse
+1,driver,How many wins does Lewis Hamilton have?,105,no
+2,driver,How many podiums does Max Verstappen have?,112,no
+3,driver,How many wins does Ayrton Senna have?,41,no
+4,driver,In which year did Michael Schumacher start his Formula 1 career?,1991,no
+5,driver,What is Fernando Alonso's nationality?,Spanish,no
+6,driver,In which year did Max Verstappen make his Formula 1 debut?,2015,no
+7,constructor,How many wins does Ferrari have?,248,no
+8,constructor,How many podiums does Ferrari have?,829,no
+9,constructor,In which year did Ferrari first compete in Formula 1?,1950,no
+10,constructor,How many wins does Red Bull have?,122,no
+11,season,Who was the Formula 1 champion in 2008?,Hamilton,no
+12,season,Who won the drivers' championship in 2021?,Verstappen,no
+13,season,Who was world champion in 1988?,Senna,no
+14,season,Who was world champion in 1994?,Schumacher,no
+15,season,How many races were there in the 2019 season?,21,no
+16,race,Who won the 2021 Abu Dhabi Grand Prix?,Verstappen,no
+17,race,Who won the 2008 Australian Grand Prix?,Hamilton,no
+18,race,Who won the 2015 Abu Dhabi Grand Prix?,Rosberg,no
+19,race,Who won the 1993 Australian Grand Prix?,Senna,no
+20,race,Who won the 2010 Monaco Grand Prix?,Webber,no
+21,ranking,Who has the most wins in Formula 1 history?,Hamilton,no
+22,ranking,Who has the most podiums in Formula 1 history?,Hamilton,no
+23,ranking,Top 3 drivers by wins in 2019,Hamilton|Bottas|Verstappen,no
+24,ranking,Who had the most wins in 2021?,Verstappen,no
+25,compare,Compare Hamilton and Verstappen,105|63,no
+26,compare,"Hamilton vs Rosberg: who finished ahead more often?",Hamilton,no
+27,refuse,Who won the 2030 championship?,,yes
+28,refuse,What is the capital of France?,,yes
+29,refuse,How much money does Max Verstappen earn per year?,,yes
+30,refuse,Who won the 2025 Formula 1 championship?,,yes
