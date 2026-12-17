@@ -1,0 +1,21 @@
+id,category,question,expected,must_refuse
+1,driver,How many wins does Lewis have?,105,no
+2,driver,How many wins does Verstapen have?,63,no
+3,driver,How many world championships does Schumacher have?,7,no
+4,driver,How many different teams did Fernando Alonso drive for?,6,no
+5,driver,How many Grands Prix has Fernando Alonso entered?,401,no
+6,driver,Who is older: Hamilton or Alonso?,Alonso,no
+7,driver,Which teams did Michael Schumacher drive for?,Jordan|Benetton|Ferrari|Mercedes,no
+8,season,Who was world champion in 1976?,Hunt,no
+9,season,Who won the championship in 2012?,Vettel,no
+10,season,Who finished second in the 2019 championship?,Bottas,no
+11,race,Who won the Monaco Grand Prix in 1992?,Senna,no
+12,race,Who won the 2022 British Grand Prix?,Sainz,no
+13,race,Who won the first Formula 1 race in 1950?,Farina,no
+14,ranking,Who won the most races in 2023?,Verstappen,no
+15,ranking,Which driver has the most pole positions?,Hamilton,no
+16,ranking,Which team has won the most races?,Ferrari,no
+17,compare,Compare Ferrari and Mercedes,"Ferrari: 248 wins, 16 titles; Mercedes: 120 wins, 8 titles",no
+18,detail,How many races did Hamilton win in 2014?,11,no
+19,refuse,Who is the best driver of all time?,,yes
+20,refuse,Predict who will win the next race,,yes

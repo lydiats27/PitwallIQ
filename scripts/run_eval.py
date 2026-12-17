@@ -14,7 +14,7 @@ from fastapi.testclient import TestClient
 from app.api.main import app
 from app.rag.llm import ask_llm_baseline, LLMError
 
-QUESTIONS = ROOT / "eval" / "questions.csv"
+QUESTIONS = ROOT / "eval" / "heldout.csv"
 RESULTS = ROOT / "eval" / "results.csv"
 REFUSAL_MARKERS = ["don't have that information", "cannot be answered",
                    "cannot compute", "can't answer"]
@@ -43,9 +43,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--delay", type=float, default=6.0, help="seconds between API calls")
     ap.add_argument("--no-baseline", action="store_true", help="skip the LLM-alone comparison")
+    ap.add_argument("--set", default="questions", help="CSV name in eval/ without .csv")
     args = ap.parse_args()
 
-    qs = pd.read_csv(QUESTIONS, dtype=str).fillna("")
+    qs = pd.read_csv(ROOT / "eval" / f"{args.set}.csv", dtype=str).fillna("")
+    results_path = RESULTS if args.set == "questions" else ROOT / "eval" / f"results_{args.set}.csv"
     answerable = qs["must_refuse"].str.lower() != "yes"
     missing = qs[answerable & (qs["expected"].str.contains("FILL") | (qs["expected"].str.strip() == ""))]
     if len(missing):
@@ -94,7 +96,7 @@ def main():
             "pipeline_answer": out["answer"], "pipeline_auto": p_auto, "pipeline_final": p_auto,
             "baseline_answer": b_ans, "baseline_auto": b_auto, "baseline_final": b_auto,
         })
-        pd.DataFrame(rows).to_csv(RESULTS, index=False)  # saved after every question
+        pd.DataFrame(rows).to_csv(results_path, index=False)  # saved after every question
         print(f"{q['id']:>3} {q['category']:<12} pipeline={p_auto:<6} baseline={b_auto}")
 
 

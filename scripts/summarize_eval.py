@@ -1,7 +1,9 @@
 from pathlib import Path
 import pandas as pd
+import sys
 
-df = pd.read_csv(Path(__file__).resolve().parents[1] / "eval" / "results.csv", dtype=str).fillna("")
+name = sys.argv[1] if len(sys.argv) > 1 else "results"
+df = pd.read_csv(Path(__file__).resolve().parents[1] / "eval" / f"{name}.csv", dtype=str).fillna("")
 
 
 def acc(d, col):
